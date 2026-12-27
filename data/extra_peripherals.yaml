@@ -9,13 +9,15 @@
 # - DEVINFO: factory calibration and part data (`efm32gg_devinfo.h`).
 # - ROMTABLE: chip family and revision (`efm32gg_romtable.h`).
 #
-# EFR32MG22, EFR32MG24, EFR32MG26, EFR32FG25: the SVDs have no USERDATA.
+# EFM32PG26, EFR32MG22, EFR32MG24, EFR32MG26, EFR32FG25: the SVDs have no USERDATA.
 # - USERDATA: the user data flash page. It holds the manufacturing tokens
 #   (`sl_token_manager_manufacturing.h`). The base comes from
 #   `USERDATA_BASE` in the device header.
 EFM32GG:
   - DEVINFO
   - ROMTABLE
+EFM32PG26:
+  - USERDATA
 EFR32FG25:
   - USERDATA
 EFR32MG22:

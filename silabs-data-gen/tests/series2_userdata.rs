@@ -44,7 +44,7 @@ fn mg24_chip() -> Chip {
 #[test]
 fn series2_chips_get_userdata() {
     let extra = silabs_data_gen::extra::load(&repo().join("data/extra_peripherals.yaml")).unwrap();
-    for family in ["EFR32MG22", "EFR32MG24", "EFR32MG26", "EFR32FG25"] {
+    for family in ["EFM32PG26", "EFR32MG22", "EFR32MG24", "EFR32MG26", "EFR32FG25"] {
         assert_eq!(extra[family], ["USERDATA"], "{family}");
     }
 

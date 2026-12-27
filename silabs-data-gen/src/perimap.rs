@@ -56,12 +56,14 @@ pub static ENTRIES: &[(&str, &str, &str, &str)] = &[
     // share <version>1</version> in the SVD but differ in the bit_size of
     // CNT / TOP / CCx. Both are blocks of one `timer_s2v1.yaml`: `Timer`
     // (16-bit) and `Timer32` (32-bit). The instance grouping comes from a
-    // diff of the extracted IRs of every instance on both packs:
+    // diff of the extracted IRs of every instance across the packs:
     //   MG24: TIMER0/1 wide, TIMER2..4 narrow.
-    //   MG26: TIMER0/1/8/9 wide, TIMER2..7 narrow.
+    //   MG26 and PG26: TIMER0/1/8/9 wide, TIMER2..7 narrow.
     ("EFR32MG2[46].*:TIMER[01]_NS:.*", "timer", "s2v1", "TIMER32"),
     ("EFR32MG26.*:TIMER[89]_NS:.*", "timer", "s2v1", "TIMER32"),
     ("EFR32MG2[46].*:TIMER[2-7]_NS:.*", "timer", "s2v1", "TIMER"),
+    ("EFM32PG26.*:TIMER[0189]_NS:.*", "timer", "s2v1", "TIMER32"),
+    ("EFM32PG26.*:TIMER[2-7]_NS:.*", "timer", "s2v1", "TIMER"),
     // IADC needs no row. The high-accuracy sub-families add an OSRHA field,
     // HIGHACCURACY / HIGHSPEED ADCMODE and VREF2P5. FG25 adds a LESENSE scan
     // trigger. These only add fields and enum values, so `iadc_s2v3.yaml` is
@@ -76,11 +78,12 @@ pub static ENTRIES: &[(&str, &str, &str, &str)] = &[
     // The token layout is the same on every Series 2 family
     // (`sl_token_manager_manufacturing.h`, Zlib), so one YAML serves all.
     ("EFR32(MG22|MG24|MG26|FG25).*:USERDATA:", "userdata", "s2v1", "USERDATA"),
-    // DEVINFO is a per-family factory-programmed block. Both families
-    // report <version>0.0</version>, but their register layouts differ
-    // (calibration data, chip-specific fields).
+    ("EFM32PG26.*:USERDATA:", "userdata", "s2v1", "USERDATA"),
+    // All three families report DEVINFO version 0.0. MG26 and PG26 share
+    // the same calibration and part fields. MG24 has a different layout.
     ("EFR32MG24.*:DEVINFO:.*", "devinfo", "s2v0_mg24", "DEVINFO"),
     ("EFR32MG26.*:DEVINFO:.*", "devinfo", "s2v0_mg26", "DEVINFO"),
+    ("EFM32PG26.*:DEVINFO:.*", "devinfo", "s2v0_mg26", "DEVINFO"),
     // --- EFR32FG25 (Series 2, config 5) ---
     // TIMER bit-width split, same rationale as the MG2x entries above.
     // FG25 ships TIMER0..7; TIMER0/1 are 32-bit wide, TIMER2..7 are 16-bit
