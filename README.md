@@ -77,7 +77,7 @@ Some data has no entries:
 - A peripheral in the pin file that is not on the chip gets no entries. `gen` prints the set for each chip. Examples are `MODEM` and `PTI` on Series 2, and `BU` on Series 0. `BU` (`BU_VIN`, `BU_VOUT`, `BU_STAT`) holds the backup power pins, which the EMU controls. They are not signals of a peripheral.
 - `PERIPHERAL_NAMES` in `silabs-data-gen/src/pins.rs` moves the entries of a pin-file peripheral to another chip peripheral. On Series 0, the CMU controls the crystal oscillators, so the `HFXO` and `LFXO` pins are fixed pins of `CMU`. Their signals keep the vendor names: `HFXO_N`, `HFXO_P`, `LFXO_N` and `LFXO_P` (EFM32GG: PB14, PB13, PB8 and PB7). On Series 2, `HFXO0` and `LFXO` are peripherals, so their pins stay with them.
 - Series 0 `DBG` and `ETM` get no entries. Their pins route through `GPIO.ROUTE` (the `SWLOCATION` and `ETMLOCATION` fields), and the metadata does not model this. `gen` prints them in a separate set.
-- Some MG24 and MG26 parts have dedicated analog pads (`AIN0`, `AIN1`) for `IADC0`. They are not GPIO pins, so the files do not list them.
+- Some MG24, MG26 and PG26 parts have dedicated analog pads (`AIN0`, `AIN1`) for `IADC0`. They are not GPIO pins, so the files do not list them.
 
 ### DMA requests
 
